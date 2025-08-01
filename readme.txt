@@ -1,50 +1,48 @@
 === SmartBridge Lite ===
-Contributors: rhetix
-Tags: internal linking, seo, automatic linking, content optimization, on-page SEO
-Requires at least: 5.0
-Tested up to: 6.8
-Stable tag: 1.1
-License: GPLv2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
-
-AI-powered internal linking suggestions using local keyword extraction. Lightweight, private, and Python-free.
+Contributors: rhetix  
+Tags: internal linking, seo, automatic linking, keyword analysis, content optimization  
+Requires at least: 5.0  
+Tested up to: 6.8  
+Stable tag: 1.1  
+License: GPLv2 or later  
+License URI: https://www.gnu.org/licenses/gpl-2.0.html  
 
 == Description ==
 
-SmartBridge Lite helps improve your website’s SEO by automatically suggesting relevant internal links based on keyword similarity between posts and pages.
+SmartBridge Lite automatically analyzes your post content and suggests internal links based on keyword similarity. Improve on-page SEO, reduce bounce rates, and increase engagement with minimal effort.
 
-- No external APIs or cloud calls
-- Works with both posts and pages
-- Keywords are auto-generated from content and title
-- Fully private — nothing leaves your WordPress site
-- Suggestions appear in the block editor sidebar
-- Daily automatic updates via cron
+== Features ==
 
-Ideal for bloggers, marketers, and SEO professionals who want to improve site structure without extra effort.
+* Extracts keywords from each post  
+* Matches other posts with high keyword overlap  
+* Displays suggestions directly in the WordPress block editor sidebar  
+* Does not rely on any third-party APIs or AI services  
+* Lightweight and fast
 
 == Installation ==
 
-1. Upload the plugin folder to `/wp-content/plugins/smartbridge-lite`
-2. Activate the plugin via the “Plugins” menu
-3. Edit a post or page and click the plugin icon in the top-right of the editor to view link suggestions
+1. Upload the plugin folder to `/wp-content/plugins/`.  
+2. Activate through the "Plugins" screen in WordPress.  
+3. Open a post in the block editor and view SmartBridge suggestions in the sidebar.
 
 == Frequently Asked Questions ==
 
-= Does it require OpenAI or HuggingFace? =
-No. SmartBridge Lite uses PHP-based keyword extraction and stores everything locally.
+= Does it automatically insert links? =  
+No. It only suggests relevant posts. You choose which ones to link.
 
-= Will it work with custom post types? =
-Currently it supports `post` and `page`. Support for custom types may be added in the Pro version.
+= Can I use it with custom post types? =  
+Not in the Lite version. SmartBridge Pro supports CPTs.
 
-= Is this plugin free? =
-Yes. SmartBridge Lite is fully free. A Pro version with advanced AI and cloud embedding support is in development.
+= Will it slow down my site? =  
+No. It only runs during post editing in the admin panel.
 
 == Changelog ==
 
 = 1.1 =
-* Added auto keyword generation
-* Added admin settings for exclusions
-* Added support for both posts and pages
+* Plugin header and licensing updated
+* Code now uses wp_strip_all_tags for compliance
+* Safety check added for $_POST['post_id']
+* Post__not_in usage optimized
 
 = 1.0 =
 * Initial release
@@ -52,4 +50,4 @@ Yes. SmartBridge Lite is fully free. A Pro version with advanced AI and cloud em
 == Upgrade Notice ==
 
 = 1.1 =
-Now with automatic keyword generation and improved accuracy for internal link suggestions.
+WordPress.org-ready release with compliance fixes and enhancements.
