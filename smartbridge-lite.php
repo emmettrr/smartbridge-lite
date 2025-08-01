@@ -10,11 +10,22 @@ add_action('save_post', function ($post_id) {
     if (wp_is_post_revision($post_id)) return;
 
     $post = get_post($post_id);
-    if (!$post || $post->post_type !== 'post') return;
+    if (!$post || $post->post_type !== 'post' && $post->post_type !== 'page') return;
 
-    $text = $post->post_title . ' ' . $post->post_content;
-    $keywords = extract_keywords($text);
-    update_post_meta($post_id, '_smartbridge_keywords', $keywords);
+    $text = strtolower(strip_tags($post->post_title . ' ' . $post->post_content));
+
+    $words = preg_split('/[\s\W]+/', $text);
+    $stopwords = ['the','and','that','with','this','from','was','were','for','are','you','your','has','have','had','not','but','they','their','them','what','about','when','then','also','been','just','some','will','like','into','more','only','over','very','most','after','before','each','those','how','any','should','could','would','our','out','here','there','while','where','which','than','these','because','such','other'];
+
+    $filtered = array_filter($words, function ($w) use ($stopwords) {
+        return strlen($w) > 3 && !in_array($w, $stopwords);
+    });
+
+    $frequency = array_count_values($filtered);
+    arsort($frequency);
+
+    $top = array_slice(array_keys($frequency), 0, 10);
+    update_post_meta($post_id, '_smartbridge_keywords', $top);
 });
 
 function extract_keywords($text) {
