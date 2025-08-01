@@ -5,7 +5,7 @@ Plugin URI: https://wordpress.org/plugins/smartbridge-lite
 Description: Automatically suggests internal links between posts using keyword similarity.
 Version: 1.1
 Author: Rhetix
-Author URI: https://rhetix.dev
+Author URI: https://emmettiv.info
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
