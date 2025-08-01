@@ -23,7 +23,7 @@ add_action('enqueue_block_editor_assets', function () {
     ]);
 });
 
-// Similarity function
+
 function dot_similarity($a, $b) {
     $a = array_map('floatval', $a);
     $b = array_map('floatval', $b);
@@ -33,7 +33,7 @@ function dot_similarity($a, $b) {
     return $magA && $magB ? $dot / ($magA * $magB) : 0;
 }
 
-// AJAX: Get link suggestions
+
 add_action('wp_ajax_get_smartbridge_links', function () {
     check_ajax_referer('smartbridge_nonce', 'nonce');
 
@@ -80,7 +80,7 @@ add_action('wp_ajax_get_smartbridge_links', function () {
     wp_send_json_success($links);
 });
 
-// AJAX: Recalculate embedding
+
 add_action('wp_ajax_recalculate_embedding', function () {
     check_ajax_referer('smartbridge_nonce', 'nonce');
     $post_id = intval($_POST['post_id']);
@@ -105,7 +105,7 @@ add_action('wp_ajax_recalculate_embedding', function () {
     }
 });
 
-// Settings page
+
 add_action('admin_menu', function () {
     add_options_page('SmartBridge Settings', 'SmartBridge', 'manage_options', 'smartbridge-settings', function () {
         ?>
@@ -140,7 +140,6 @@ add_action('admin_init', function () {
     }, 'smartbridge-settings', 'smartbridge_main');
 });
 
-// Cron: Rebuild embeddings
 register_activation_hook(__FILE__, function () {
     if (!wp_next_scheduled('smartbridge_cron_hook')) {
         wp_schedule_event(time(), 'daily', 'smartbridge_cron_hook');
