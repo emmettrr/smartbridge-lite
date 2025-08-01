@@ -1,10 +1,14 @@
 const { registerPlugin } = wp.plugins;
-const { PluginSidebar } = wp.editPost;
+const { PluginSidebar } = wp.editor;
 const { PanelBody } = wp.components;
 const { createElement, useState, useEffect } = wp.element;
+const { select } = wp.data;
 
 registerPlugin('smartbridge-sidebar', {
     render: function () {
+        const postType = select('core/editor').getCurrentPostType();
+        if (postType !== 'post' && postType !== 'page') return null;
+
         const [links, setLinks] = useState([]);
         const [loading, setLoading] = useState(true);
 
