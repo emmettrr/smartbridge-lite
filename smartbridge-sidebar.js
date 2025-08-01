@@ -1,14 +1,14 @@
 const { registerPlugin } = wp.plugins;
 const { PluginSidebar } = wp.editPost;
 const { PanelBody } = wp.components;
-const { useState, useEffect } = wp.element;
+const { createElement, useState, useEffect } = wp.element;
 
 registerPlugin('smartbridge-sidebar', {
-    render: () => {
+    render: function () {
         const [links, setLinks] = useState([]);
         const [loading, setLoading] = useState(true);
 
-        useEffect(() => {
+        useEffect(function () {
             fetch(SmartBridgeData.ajax_url, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -25,24 +25,25 @@ registerPlugin('smartbridge-sidebar', {
             });
         }, []);
 
-        return (
-            <PluginSidebar name="smartbridge-sidebar" title="SmartBridge Suggestions">
-                <PanelBody>
-                    {loading ? (
-                        <p>Loading...</p>
-                    ) : links.length ? (
-                        links.map((link, i) => (
-                            <p key={i}>
-                                <a href={link.link} target="_blank" rel="noreferrer">
-                                    {link.title} ({link.score})
-                                </a>
-                            </p>
-                        ))
-                    ) : (
-                        <p>No suggestions found.</p>
-                    )}
-                </PanelBody>
-            </PluginSidebar>
+        const content = loading
+            ? createElement('p', null, 'Loading...')
+            : (links.length
+                ? links.map((link, i) =>
+                    createElement('p', { key: i },
+                        createElement('a', {
+                            href: link.link,
+                            target: '_blank',
+                            rel: 'noreferrer'
+                        }, `${link.title} (${link.score})`)
+                    )
+                )
+                : createElement('p', null, 'No suggestions found.')
+            );
+
+        return createElement(
+            PluginSidebar,
+            { name: 'smartbridge-sidebar', title: 'SmartBridge Suggestions' },
+            createElement(PanelBody, null, content)
         );
     }
 });
