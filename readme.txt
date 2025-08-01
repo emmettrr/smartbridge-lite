@@ -1,9 +1,8 @@
-=== SmartBridge (Lite) ===
-Contributors: emmettrushin
-Tags: internal linking, SEO, related posts, keywords, WordPress AI
-Requires at least: 5.5
+=== SmartBridge Lite ===
+Contributors: rhetix
+Tags: internal linking, seo, automatic linking, content optimization, on-page SEO
+Requires at least: 5.0
 Tested up to: 6.8
-Requires PHP: 7.4
 Stable tag: 1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html

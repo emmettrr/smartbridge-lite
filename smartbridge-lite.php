@@ -1,9 +1,13 @@
 <?php
 /*
-Plugin Name: SmartBridge (Lite)
-Description: Internal linking suggestions using keyword similarity.
-Version: 1.2
-Author: Emmett Rushin
+Plugin Name: SmartBridge Lite
+Plugin URI: https://wordpress.org/plugins/smartbridge-lite
+Description: Automatically suggests internal links between posts using keyword similarity.
+Version: 1.1
+Author: Rhetix
+Author URI: https://rhetix.dev
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
 add_action('save_post', function ($post_id) {
